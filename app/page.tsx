@@ -12,7 +12,7 @@ import { useRouter } from "next/navigation";
 
 const solutions = [
   {
-    title: "Axios + AbortController (my Live Coding implementation)",
+    title: "Axios + AbortController (My Live Coding implementation)",
     description:
       "Client-side data fetching using Axios with AbortController for request cancellation. Includes loading and error states, live search, deadline calculations, filtering for approaching deadlines, and empty state handling.",
     opinion:
@@ -30,13 +30,13 @@ const solutions = [
   {
     title: "TanStack Query (Recommended)",
     description:
-      "Declarative server-state management using TanStack Query. Handles caching, background refetching, retries, and request cancellation automatically, while still supporting search, deadline logic, filtering, and empty states.",
+      "Declarative server-state management using TanStack Query. Handles caching, retries, and background refetching automatically, while still supporting search, deadline logic, filtering, and empty states.",
     opinion:
       "The recommended production approach for data-heavy applications due to reduced boilerplate, built-in caching, and improved resilience.",
     path: "/solutions/tanstack-query",
   },
   {
-    title: "Service Layer Architecture (abstraction of concerns)",
+    title: "Service Layer Architecture (Abstraction of concerns)",
     description:
       "An optimized approach that separates data access logic into a dedicated service layer, while maintaining client-side control over UI state, filtering, deadline logic, and request cancellation.",
     opinion:
@@ -62,28 +62,42 @@ export default function HomePage() {
         and error states — while showcasing different architectural trade-offs.
       </Typography>
 
-      <Grid container spacing={3}>
+      <Grid container spacing={3} alignItems="stretch">
         {solutions.map((solution) => (
-          <Grid key={solution.title} size={{ xs: 12, md: 6 }}>
-            <Card>
-              <CardContent>
+          <Grid
+            key={solution.title}
+            size={{ xs: 12, md: 6 }}
+            sx={{ display: "flex" }}
+          >
+            <Card
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                flexGrow: 1,
+                borderRadius: 2,
+              }}
+            >
+              <CardContent sx={{ flexGrow: 1 }}>
                 <Typography variant="h6" gutterBottom>
                   {solution.title}
                 </Typography>
 
                 <Typography mb={1}>{solution.description}</Typography>
 
-                <Typography variant="body2" color="text.secondary" mb={2}>
+                <Typography variant="body2" color="text.secondary">
                   <strong>Opinion:</strong> {solution.opinion}
                 </Typography>
+              </CardContent>
 
+              <Box p={2} pt={0}>
                 <Button
+                  fullWidth
                   variant="contained"
                   onClick={() => router.push(solution.path)}
                 >
                   View Implementation
                 </Button>
-              </CardContent>
+              </Box>
             </Card>
           </Grid>
         ))}
